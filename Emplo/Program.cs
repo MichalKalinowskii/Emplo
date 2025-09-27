@@ -1,5 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
+﻿using Emplo_Task_1.Models;
 
 namespace Emplo
 {
@@ -9,16 +8,33 @@ namespace Emplo
         {
             Console.WriteLine("Hello, World!");
 
-            HostApplicationBuilder builder = Host.CreateApplicationBuilder(args);
-            //builder.Services.AddScoped
+            //HostApplicationBuilder builder = Host.CreateApplicationBuilder(args);
 
-            using IHost host = builder.Build();
-            using IServiceScope scope = host.Services.CreateScope();
-            IServiceProvider serviceProvider = scope.ServiceProvider;
+            //builder.Services.AddDbContext<EmployeeDbContext>(options =>
+            //{
+            //    options.UseSqlite("Data Source=employee.db");
+            //});
 
-            host.RunAsync();
-        
-        
+            //using IHost host = builder.Build();
+            //using IServiceScope scope = host.Services.CreateScope();
+            //IServiceProvider serviceProvider = scope.ServiceProvider;
+
+            //host.RunAsync();
+
+            var employees = new List<Emplo_Task_1.Models.Employee>
+            {
+                new Emplo_Task_1.Models.Employee { Id = 1, Name = "John Doe"},
+                new Emplo_Task_1.Models.Employee { Id = 2, Name = "Jane Smith", SuperiorId = 1 },
+                new Emplo_Task_1.Models.Employee { Id = 3, Name = "Alice Johnson", SuperiorId = 2 },
+                new Emplo_Task_1.Models.Employee { Id = 4, Name = "TEST", SuperiorId = 1 }
+            };
+
+            var employeeStructures = new EmployeesStructure(employees[0]);
+            employeeStructures.AddSubordinate(employees[1]);
+            employeeStructures.GetEmployeeStructure(employees[1].Id).AddSubordinate(employees[2]);
+            employeeStructures.AddSubordinate(employees[3]);
+
+            Console.ReadLine();
         }
     }
 }
