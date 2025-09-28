@@ -5,67 +5,122 @@ namespace Emplo_Task_1.Models
 {
     public class EmployeesStructure
     {
-        public readonly Employee EmployeeInfo;
-        public readonly Employee Superior;
+        private Employee EmployeeInfo;
         private int Row = default;
-        private List<EmployeesStructure> Subordinates { get; set; }
-        private List<EmployeesStructure> Superioros { get; set; }
+        private List<EmployeesStructure> Subordinates;
+        private List<EmployeesStructure> Superioros;
 
-        public EmployeesStructure(Employee employee, Employee superior = default!)
+
+        public EmployeesStructure(int a)
         {
-            if (employee is null)
-            {
-                throw new ArgumentNullException(nameof(employee));
-            }
-
-            EmployeeInfo = employee;
-            Superior = superior;
+            
         }
 
-        public void AddSubordinate(Employee subordinate)
-        {   
-            if (Subordinates == null)
+        private EmployeesStructure()
+        {
+        }
+
+        public EmployeesStructure FillEmployeeStructure(List<Employee> employees)
+        {
+            Employee ceo;
+
+            try
             {
-                Subordinates = new List<EmployeesStructure>();
+                ceo = employees.Single(x => !x.SuperiorId.HasValue);
+            }
+            catch (Exception ex) 
+            {
+                throw ex;
             }
 
-            Subordinates.Add(new EmployeesStructure(subordinate, this.EmployeeInfo)
+            EmployeeInfo = ceo;
+
+            var copyEmployees = employees.Where(x => x.SuperiorId.HasValue).ToList();
+
+            var anyEmployeeOutOfStructure = copyEmployees.Any(x => !employees.Select(y => y.Id).Contains(x.SuperiorId!.Value));
+
+            if (anyEmployeeOutOfStructure)
             {
-                Row = this.Row + 1,
-                Superioros = this.Superioros is null ? new List<EmployeesStructure>() { this } : new List<EmployeesStructure>(this.Superioros) { this }
+                throw new ArgumentException("There are employees with SuperiorId that does not exist in the employees list.");
+            }
+
+            while (copyEmployees.Count > 0)
+            {
+                foreach (var employee in copyEmployees.ToList())
+                {
+                    var superiorStructure = GetEmployeeById(employee.SuperiorId!.Value);
+
+                    if (superiorStructure is null)
+                    {
+                        continue;
+                    }
+
+                    AddEmployeeAndDefineHisSuperior(employee, superiorStructure);
+                    copyEmployees.Remove(employee);
+                }
+            }
+
+            return this;
+        }
+
+        public int? GetSupieriorRowOfEmployee(int employeeId, int superiorId)
+        {
+            var employeeStructure = GetEmployeeById(employeeId);
+            if (employeeStructure is null)
+            {
+                return null;
+            }
+
+            var superiorStructure = employeeStructure.Superioros?.FirstOrDefault(x => x.EmployeeInfo.Id == superiorId);
+
+            if (superiorStructure is null)
+            {
+                return null;
+            }
+
+            return (employeeStructure.Row - superiorStructure.Row);
+        }
+
+        private void AddEmployeeAndDefineHisSuperior(Employee employee, EmployeesStructure superiorStructure)
+        {
+            if (superiorStructure.Subordinates == null)
+            {
+                superiorStructure.Subordinates = new List<EmployeesStructure>();
+            }
+
+            superiorStructure.Subordinates.Add(new EmployeesStructure()
+            {
+                EmployeeInfo = employee,
+                Row = superiorStructure.Row + 1,
+                Superioros = superiorStructure.Superioros is null 
+                    ? new List<EmployeesStructure>() { superiorStructure! } 
+                    : new List<EmployeesStructure>(superiorStructure!.Superioros) { superiorStructure }
             });
         }
 
-        public EmployeesStructure GetEmployeeStructure(int employeeId)
+        private EmployeesStructure? GetEmployeeById(int employeeId)
         {
-            if (EmployeeInfo.Id == employeeId)
+            if (EmployeeInfo?.Id == employeeId)
             {
                 return this;
             }
 
-            var structure = SeekEmployeesStructureInSubordinates(employeeId);
-
-            if (structure is null)
-            {
-                return this;
-            }
-
-            return structure;
+            return SeekEmployeesStructureInSubordinates(employeeId);
         }
 
-        private EmployeesStructure? SeekEmployeesStructureInSubordinates(int structureId)
+        private EmployeesStructure? SeekEmployeesStructureInSubordinates(int employeeId)
         {
             if (Subordinates is not null)
             {
                 foreach (var subordinate in Subordinates)
                 {
-                    if (subordinate.EmployeeInfo.Id == structureId)
+                    if (subordinate.EmployeeInfo.Id == employeeId)
                     {
                         return subordinate;
                     }
 
-                    var nextSubordinate = subordinate.SeekEmployeesStructureInSubordinates(structureId);
-                    if (nextSubordinate != null && nextSubordinate.EmployeeInfo.Id == structureId)
+                    var nextSubordinate = subordinate.SeekEmployeesStructureInSubordinates(employeeId);
+                    if (nextSubordinate != null && nextSubordinate.EmployeeInfo.Id == employeeId)
                     {
                         return nextSubordinate;
                     }
