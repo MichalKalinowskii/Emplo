@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using System.Xml.Linq;
 
 namespace Emplo_Task_1.Models
@@ -10,30 +11,44 @@ namespace Emplo_Task_1.Models
         private List<EmployeesStructure> Subordinates;
         private List<EmployeesStructure> Superioros;
 
-
-        public EmployeesStructure(int a)
+        public EmployeesStructure(List<Employee> employees)
         {
-            
+            FillEmployeeStructure(employees);
         }
 
-        private EmployeesStructure()
+        private EmployeesStructure() { }
+
+        public int? GetSupieriorRowOfEmployee(int employeeId, int superiorId)
         {
+            var employeeStructure = GetEmployeeById(employeeId);
+            if (employeeStructure is null)
+            {
+                return null;
+            }
+
+            var superiorStructure = employeeStructure.Superioros?.FirstOrDefault(x => x.EmployeeInfo.Id == superiorId);
+
+            if (superiorStructure is null)
+            {
+                return null;
+            }
+
+            return (employeeStructure.Row - superiorStructure.Row);
         }
 
-        public EmployeesStructure FillEmployeeStructure(List<Employee> employees)
+        private void FillEmployeeStructure(List<Employee> employees)
         {
             Employee ceo;
 
             try
             {
                 ceo = employees.Single(x => !x.SuperiorId.HasValue);
+                EmployeeInfo = ceo;
             }
             catch (Exception ex) 
             {
                 throw ex;
             }
-
-            EmployeeInfo = ceo;
 
             var copyEmployees = employees.Where(x => x.SuperiorId.HasValue).ToList();
 
@@ -59,26 +74,6 @@ namespace Emplo_Task_1.Models
                     copyEmployees.Remove(employee);
                 }
             }
-
-            return this;
-        }
-
-        public int? GetSupieriorRowOfEmployee(int employeeId, int superiorId)
-        {
-            var employeeStructure = GetEmployeeById(employeeId);
-            if (employeeStructure is null)
-            {
-                return null;
-            }
-
-            var superiorStructure = employeeStructure.Superioros?.FirstOrDefault(x => x.EmployeeInfo.Id == superiorId);
-
-            if (superiorStructure is null)
-            {
-                return null;
-            }
-
-            return (employeeStructure.Row - superiorStructure.Row);
         }
 
         private void AddEmployeeAndDefineHisSuperior(Employee employee, EmployeesStructure superiorStructure)
