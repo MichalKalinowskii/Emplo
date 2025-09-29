@@ -1,22 +1,14 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using System.Xml.Linq;
+﻿using Emplo_Task_1.Models;
+using EmploDomain.Interfaces;
 
-namespace Emplo_Task_1.Models
+namespace Emplo_Task_1
 {
-    public class EmployeesStructure
+    public class EmployeesStructure : IStructure, IStructureOperations
     {
         private Employee EmployeeInfo;
         private int Row = default;
         private List<EmployeesStructure> Subordinates;
         private List<EmployeesStructure> Superioros;
-
-        public EmployeesStructure(List<Employee> employees)
-        {
-            FillEmployeeStructure(employees);
-        }
-
-        private EmployeesStructure() { }
 
         public int? GetSupieriorRowOfEmployee(int employeeId, int superiorId)
         {
@@ -33,10 +25,10 @@ namespace Emplo_Task_1.Models
                 return null;
             }
 
-            return (employeeStructure.Row - superiorStructure.Row);
+            return employeeStructure.Row - superiorStructure.Row;
         }
 
-        private void FillEmployeeStructure(List<Employee> employees)
+        public IStructureOperations FillEmployeeStructure(List<Employee> employees)
         {
             Employee ceo;
 
@@ -45,7 +37,7 @@ namespace Emplo_Task_1.Models
                 ceo = employees.Single(x => !x.SuperiorId.HasValue);
                 EmployeeInfo = ceo;
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
                 throw ex;
             }
@@ -74,6 +66,8 @@ namespace Emplo_Task_1.Models
                     copyEmployees.Remove(employee);
                 }
             }
+
+            return this;
         }
 
         private void AddEmployeeAndDefineHisSuperior(Employee employee, EmployeesStructure superiorStructure)
@@ -87,8 +81,8 @@ namespace Emplo_Task_1.Models
             {
                 EmployeeInfo = employee,
                 Row = superiorStructure.Row + 1,
-                Superioros = superiorStructure.Superioros is null 
-                    ? new List<EmployeesStructure>() { superiorStructure! } 
+                Superioros = superiorStructure.Superioros is null
+                    ? new List<EmployeesStructure>() { superiorStructure! }
                     : new List<EmployeesStructure>(superiorStructure!.Superioros) { superiorStructure }
             });
         }
