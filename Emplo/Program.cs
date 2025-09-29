@@ -40,6 +40,8 @@ namespace Emplo
                 Console.WriteLine(rowResult.Value);
             }
 
+            await DataSeeder.SeedData(serviceProvider.GetRequiredService<EmployeeDbContext>());
+
             await host.RunAsync();
         }
     }

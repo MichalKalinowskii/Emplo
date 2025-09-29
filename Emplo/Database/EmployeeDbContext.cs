@@ -10,10 +10,10 @@ namespace Emplo.Database
 {
     internal class EmployeeDbContext : DbContext 
     {
-        public virtual DbSet<Employee> Employees { get; set; }
-        public virtual DbSet<Team> Teams { get; set; }
-        public virtual DbSet<VacationPackage> VacationPackages { get; set; }
-        public virtual DbSet<Vacation> Vacations { get; set; }
+        public virtual DbSet<Employee> Employee { get; set; }
+        public virtual DbSet<Team> Team { get; set; }
+        public virtual DbSet<VacationPackage> VacationPackage { get; set; }
+        public virtual DbSet<Vacation> Vacation { get; set; }
 
         public EmployeeDbContext(DbContextOptions<EmployeeDbContext> options) : base(options)
         {

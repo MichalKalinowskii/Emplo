@@ -6,13 +6,13 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Emplo.Database.Migrations
 {
     /// <inheritdoc />
-    public partial class EmployeeInitail : Migration
+    public partial class Init : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "Teams",
+                name: "Team",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
@@ -21,11 +21,11 @@ namespace Emplo.Database.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Teams", x => x.Id);
+                    table.PrimaryKey("PK_Team", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
-                name: "VacationPackages",
+                name: "VacationPackage",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
@@ -36,11 +36,11 @@ namespace Emplo.Database.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_VacationPackages", x => x.Id);
+                    table.PrimaryKey("PK_VacationPackage", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
-                name: "Employees",
+                name: "Employee",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
@@ -51,23 +51,23 @@ namespace Emplo.Database.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Employees", x => x.Id);
+                    table.PrimaryKey("PK_Employee", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Employees_Teams_TeamId",
+                        name: "FK_Employee_Team_TeamId",
                         column: x => x.TeamId,
-                        principalTable: "Teams",
+                        principalTable: "Team",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Employees_VacationPackages_VacationPackageId",
+                        name: "FK_Employee_VacationPackage_VacationPackageId",
                         column: x => x.VacationPackageId,
-                        principalTable: "VacationPackages",
+                        principalTable: "VacationPackage",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
-                name: "Vacations",
+                name: "Vacation",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
@@ -80,28 +80,28 @@ namespace Emplo.Database.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Vacations", x => x.Id);
+                    table.PrimaryKey("PK_Vacation", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Vacations_Employees_EmployeeId",
+                        name: "FK_Vacation_Employee_EmployeeId",
                         column: x => x.EmployeeId,
-                        principalTable: "Employees",
+                        principalTable: "Employee",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Employees_TeamId",
-                table: "Employees",
+                name: "IX_Employee_TeamId",
+                table: "Employee",
                 column: "TeamId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Employees_VacationPackageId",
-                table: "Employees",
+                name: "IX_Employee_VacationPackageId",
+                table: "Employee",
                 column: "VacationPackageId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Vacations_EmployeeId",
-                table: "Vacations",
+                name: "IX_Vacation_EmployeeId",
+                table: "Vacation",
                 column: "EmployeeId");
         }
 
@@ -109,16 +109,16 @@ namespace Emplo.Database.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Vacations");
+                name: "Vacation");
 
             migrationBuilder.DropTable(
-                name: "Employees");
+                name: "Employee");
 
             migrationBuilder.DropTable(
-                name: "Teams");
+                name: "Team");
 
             migrationBuilder.DropTable(
-                name: "VacationPackages");
+                name: "VacationPackage");
         }
     }
 }

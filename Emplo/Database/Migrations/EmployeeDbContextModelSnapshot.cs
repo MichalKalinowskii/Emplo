@@ -39,7 +39,7 @@ namespace Emplo.Database.Migrations
 
                     b.HasIndex("VacationPackageId");
 
-                    b.ToTable("Employees");
+                    b.ToTable("Employee");
                 });
 
             modelBuilder.Entity("Emplo.Database.Entites.Team", b =>
@@ -54,7 +54,7 @@ namespace Emplo.Database.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Teams");
+                    b.ToTable("Team");
                 });
 
             modelBuilder.Entity("Emplo.Database.Entites.Vacation", b =>
@@ -82,7 +82,7 @@ namespace Emplo.Database.Migrations
 
                     b.HasIndex("EmployeeId");
 
-                    b.ToTable("Vacations");
+                    b.ToTable("Vacation");
                 });
 
             modelBuilder.Entity("Emplo.Database.Entites.VacationPackage", b =>
@@ -103,7 +103,7 @@ namespace Emplo.Database.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("VacationPackages");
+                    b.ToTable("VacationPackage");
                 });
 
             modelBuilder.Entity("Emplo.Database.Entites.Employee", b =>

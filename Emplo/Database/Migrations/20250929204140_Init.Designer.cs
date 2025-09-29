@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Emplo.Database.Migrations
 {
     [DbContext(typeof(EmployeeDbContext))]
-    [Migration("20250927170057_EmployeeInitail")]
-    partial class EmployeeInitail
+    [Migration("20250929204140_Init")]
+    partial class Init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -42,7 +42,7 @@ namespace Emplo.Database.Migrations
 
                     b.HasIndex("VacationPackageId");
 
-                    b.ToTable("Employees");
+                    b.ToTable("Employee");
                 });
 
             modelBuilder.Entity("Emplo.Database.Entites.Team", b =>
@@ -57,7 +57,7 @@ namespace Emplo.Database.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Teams");
+                    b.ToTable("Team");
                 });
 
             modelBuilder.Entity("Emplo.Database.Entites.Vacation", b =>
@@ -85,7 +85,7 @@ namespace Emplo.Database.Migrations
 
                     b.HasIndex("EmployeeId");
 
-                    b.ToTable("Vacations");
+                    b.ToTable("Vacation");
                 });
 
             modelBuilder.Entity("Emplo.Database.Entites.VacationPackage", b =>
@@ -106,7 +106,7 @@ namespace Emplo.Database.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("VacationPackages");
+                    b.ToTable("VacationPackage");
                 });
 
             modelBuilder.Entity("Emplo.Database.Entites.Employee", b =>
