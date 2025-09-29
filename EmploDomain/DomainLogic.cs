@@ -1,8 +1,9 @@
-﻿using EmploDomain.Interfaces;
+﻿using EmploDomain.Abstractions;
+using EmploDomain.Interfaces;
 
 namespace EmploDomain
 {
-    public class DomainLogic
+    public class DomainLogic : IDomainLogic
     {
         private readonly IStructure structure;
 
@@ -11,7 +12,7 @@ namespace EmploDomain
             this.structure = structure;
         }
 
-        public void HandleEmployeeLogic()
+        public Result<int?> HandleEmployeeStructureLogic()
         {
             var employees = new List<Emplo_Task_1.Models.Employee>
             {
@@ -21,9 +22,16 @@ namespace EmploDomain
                 new Emplo_Task_1.Models.Employee { Id = 4, Name = "John Doe", SuperiorId = 1 },
             };
 
-            var employeeStructure = structure.FillEmployeeStructure(employees);
+            var employeeStructureResult = structure.FillEmployeeStructure(employees);
 
-            var row = employeeStructure.GetSupieriorRowOfEmployee(3, 1);
+            if (employeeStructureResult.IsFailure)
+            {
+                return Result<int?>.Failure(employeeStructureResult.Error);
+            }
+
+            var row = employeeStructureResult.Value.GetSupieriorRowOfEmployee(3, 1);
+
+            return Result<int?>.Success(row);
         } 
     }
 }

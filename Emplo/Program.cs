@@ -22,13 +22,23 @@ namespace Emplo
             });
 
             builder.Services.AddScoped<IStructure, EmployeesStructure>();
+            builder.Services.AddScoped<IDomainLogic, DomainLogic>();
 
             using IHost host = builder.Build();
             using IServiceScope scope = host.Services.CreateScope();
             IServiceProvider serviceProvider = scope.ServiceProvider;
 
-            var logic = new DomainLogic(serviceProvider.GetRequiredService<IStructure>());
-            logic.HandleEmployeeLogic();
+            var logic = serviceProvider.GetRequiredService<IDomainLogic>();
+            var rowResult = logic.HandleEmployeeStructureLogic();
+
+            if (rowResult.IsFailure)
+            {
+                Console.WriteLine(rowResult.Error);
+            }
+            else
+            {
+                Console.WriteLine(rowResult.Value);
+            }
 
             await host.RunAsync();
         }

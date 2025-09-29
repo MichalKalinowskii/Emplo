@@ -1,4 +1,5 @@
 ﻿using Emplo_Task_1.Models;
+using EmploDomain.Abstractions;
 using EmploDomain.Interfaces;
 
 namespace Emplo_Task_1
@@ -28,7 +29,7 @@ namespace Emplo_Task_1
             return employeeStructure.Row - superiorStructure.Row;
         }
 
-        public IStructureOperations FillEmployeeStructure(List<Employee> employees)
+        public Result<IStructureOperations> FillEmployeeStructure(List<Employee> employees)
         {
             Employee ceo;
 
@@ -39,7 +40,7 @@ namespace Emplo_Task_1
             }
             catch (Exception ex)
             {
-                throw ex;
+                return Result<IStructureOperations>.Failure(new Error("EmployeesStructure.ToMuchCEOs", "There should be exactly one employee without a SuperiorId."));
             }
 
             var copyEmployees = employees.Where(x => x.SuperiorId.HasValue).ToList();
@@ -48,7 +49,14 @@ namespace Emplo_Task_1
 
             if (anyEmployeeOutOfStructure)
             {
-                throw new ArgumentException("There are employees with SuperiorId that does not exist in the employees list.");
+                return Result<IStructureOperations>.Failure(new Error("EmployeesStructure.EmployeeOutOfStructure", "There are employees with SuperiorId that does not exist in the employees list."));
+            }
+
+            var anyEmployeeIsSuperiorForHimself = copyEmployees.Any(x => x.Id == x.SuperiorId);
+
+            if (anyEmployeeIsSuperiorForHimself)
+            {
+                return Result<IStructureOperations>.Failure(new Error("EmployeesStructure.EmployeeIsSuperiorForHimSelf", "There are employees with SuperiorId assigned to itself"));
             }
 
             while (copyEmployees.Count > 0)
@@ -67,7 +75,7 @@ namespace Emplo_Task_1
                 }
             }
 
-            return this;
+            return Result<IStructureOperations>.Success(this);
         }
 
         private void AddEmployeeAndDefineHisSuperior(Employee employee, EmployeesStructure superiorStructure)
