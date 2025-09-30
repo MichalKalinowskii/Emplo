@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Emplo.Database
 {
-    internal class EmployeeDbContext : DbContext 
+    public class EmployeeDbContext : DbContext 
     {
         public virtual DbSet<Employee> Employee { get; set; }
         public virtual DbSet<Team> Team { get; set; }

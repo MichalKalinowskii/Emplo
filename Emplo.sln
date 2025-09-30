@@ -5,9 +5,13 @@ VisualStudioVersion = 17.12.35527.113
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Emplo", "Emplo\Emplo.csproj", "{C67F78BE-E3EC-41C9-847F-105A44861A87}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Emplo_Task_1", "Emplo_Task_1\Emplo_Task_1.csproj", "{0EC65260-DFD1-4D86-B822-3D05314FF2D3}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Emplo_Task_Structure", "Emplo_Task_1\Emplo_Task_Structure.csproj", "{0EC65260-DFD1-4D86-B822-3D05314FF2D3}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EmploDomain", "EmploDomain\EmploDomain.csproj", "{ABA53651-B476-4817-B836-1B642BAF966B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Emplo.Database", "Emplo.Database\Emplo.Database.csproj", "{281551A5-2229-4650-9F92-4C3838F9BE3D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Emplo_Task_Database", "Emplo_Task_Database\Emplo_Task_Database.csproj", "{36B2F787-CD29-419E-9CA4-541886193514}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -27,6 +31,14 @@ Global
 		{ABA53651-B476-4817-B836-1B642BAF966B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{ABA53651-B476-4817-B836-1B642BAF966B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{ABA53651-B476-4817-B836-1B642BAF966B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{281551A5-2229-4650-9F92-4C3838F9BE3D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{281551A5-2229-4650-9F92-4C3838F9BE3D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{281551A5-2229-4650-9F92-4C3838F9BE3D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{281551A5-2229-4650-9F92-4C3838F9BE3D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{36B2F787-CD29-419E-9CA4-541886193514}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{36B2F787-CD29-419E-9CA4-541886193514}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{36B2F787-CD29-419E-9CA4-541886193514}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{36B2F787-CD29-419E-9CA4-541886193514}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

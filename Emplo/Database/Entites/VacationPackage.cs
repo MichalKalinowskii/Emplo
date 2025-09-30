@@ -1,6 +1,6 @@
 ﻿namespace Emplo.Database.Entites
 {
-    internal class VacationPackage
+    public class VacationPackage
     {
         public int Id { get; set; }
         public string Name { get; set; }

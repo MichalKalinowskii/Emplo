@@ -2,7 +2,7 @@
 
 namespace Emplo.Database.Entites
 {
-    internal class Vacation
+    public class Vacation
     {
         public int Id { get; set; }
         public DateTime DateSince { get; set; }

@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Emplo_Task_1\Emplo_Task_1.csproj" />
+    <ProjectReference Include="..\Emplo_Task_1\Emplo_Task_Structure.csproj" />
   </ItemGroup>
 
 </Project>
