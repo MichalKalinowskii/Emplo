@@ -96,6 +96,22 @@ namespace Emplo
 
             #endregion
 
+            #region Task 5
+
+            //Dodany osobny projekt XUnitTests
+
+            #endregion
+
+
+            #region Task 6
+
+            //1. Zamiast pobierać każdy parametr z osobna można użyć JOIN-a w zapytaniu SQL i pobrać wszystko za jednym razem
+            //2. Można pobrać wszystkich pracowników poprzez INCLUDE w EF Core
+            //3. Można użyć cache-owania wyników zapytań do bazy danych, aby uniknąć wielokrotnych zapytań o te same dane
+            //4. Można przygotować specjalny widok w bazie danych, który będzie zawierał już przetworzone dane
+
+            #endregion
+
             await host.RunAsync();
         }
     }

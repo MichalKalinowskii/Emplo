@@ -28,6 +28,13 @@ namespace Emplo_Task_Database
                     .Count());
         }
 
+        public async Task<List<Employee>> GetEmployees() => 
+            await context.Set<Employee>()
+                .AsNoTracking()
+                .Include(x => x.Vacations)
+                .Include(x => x.VacationPackage)
+                .ToListAsync();
+        
         public async Task<List<Employee>> GetDotNetTeamEmployeesThatTakenVacationIn2019()
         {
             int year = 2019;
@@ -39,12 +46,6 @@ namespace Emplo_Task_Database
                     && v.DateUntil.Year >= year))
                 .ToListAsync();
         }
-
-        public async Task<List<Employee>> GetEmployees() => 
-            await context.Set<Employee>()
-                .Include(x => x.Vacations)
-                .Include(x => x.VacationPackage)
-                .ToListAsync();
 
         public async Task<Dictionary<Employee, int>> GetEmployeesAndQuanityOfUsedVacationThisYear()
         {
