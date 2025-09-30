@@ -47,12 +47,52 @@ namespace Emplo
 
             #endregion
 
+            var queryHandler = serviceProvider.GetRequiredService<IQueryDataHandler>();
+
             #region Task 2
 
-            var queryHandler = serviceProvider.GetRequiredService<IQueryDataHandler>();
-            var teamsWithoutVacationsIn2019 = await queryHandler.GetTeamsWithoutVacantionsIn2019();
+            var dotNetTeamEmployeesThatTakenVacationIn2019 = await queryHandler.GetDotNetTeamEmployeesThatTakenVacationIn2019();
             var employeesAndQuanityOfUsedVacationThisYear = await queryHandler.GetEmployeesAndQuanityOfUsedVacationThisYear();
-            var dotNetTeamEmployeesWithVacationIn2019 = await queryHandler.GetDotNetTeamEmployeesWithVacationIn2019();
+            var teamsWithoutTakenVacationsIn2019 = await queryHandler.GetTeamsWithoutTakenVacantionsIn2019();
+
+            Console.WriteLine($".Net team employess that took vacation in 2019 {string.Join(", ", dotNetTeamEmployeesThatTakenVacationIn2019.Select(x => x.Name))}");
+            foreach (var (employee, usedDays) in employeesAndQuanityOfUsedVacationThisYear)
+            {
+                Console.WriteLine($"Employee: {employee.Name}, used days this year of vacation: {usedDays}");
+            }
+            Console.WriteLine($"Teams without taken vacation in 2019: {string.Join(", ", teamsWithoutTakenVacationsIn2019.Select(x => x.Name))}");
+            
+
+            #endregion
+
+            var employees = await queryHandler.GetEmployees();
+
+            #region Task 3
+
+            foreach (var employee in employees)
+            {
+                var usedDays = queryHandler.CountFreeDaysForEmployee(employee, employee.Vacations.ToList(), employee.VacationPackage);
+                Console.WriteLine($"Employee: {employee.Name}, have {usedDays} remaing days this year of vacation");
+            }
+
+            #endregion
+
+            #region Task 4 
+
+            foreach (var employee in employees)
+            {
+                var employeeCanRequestVacation = queryHandler.IfEmployeeCanRequestVacation(employee, employee.Vacations.ToList(), employee.VacationPackage);
+
+                if (employeeCanRequestVacation)
+                {
+                    Console.WriteLine($"Employee: {employee.Name}, can request vacation");
+                    continue;
+                }
+                else
+                {
+                    Console.WriteLine($"Employee: {employee.Name}, can not request vacation");
+                }
+            }
 
             #endregion
 

@@ -8,6 +8,6 @@ namespace EmploDomain.Interfaces
 {
     public interface IStructureOperations
     {
-        int? GetSupieriorRowOfEmployee(int employeeId, int superiorId);
+        int? GetSuperiorRowOfEmployee(int employeeId, int superiorId);
     }
 }

@@ -13,8 +13,22 @@ namespace Emplo_Task_Database
             this.context = context;
         }
 
+        public bool IfEmployeeCanRequestVacation(Employee employee, List<Vacation> vacations, VacationPackage vacationPackage)
+        {
+            var vacationDaysLeft = CountFreeDaysForEmployee(employee, vacations, vacationPackage);
 
-        public async Task<List<Employee>> GetDotNetTeamEmployeesWithVacationIn2019()
+            return vacationDaysLeft > 0;
+        }
+
+        public int CountFreeDaysForEmployee(Employee employee, List<Vacation> vacations, VacationPackage vacationPackage)
+        {
+            return (vacationPackage.GrantedDays - vacations
+                    .SelectMany(v => Enumerable.Range(0, (v.DateUntil - v.DateSince).Days + 1).Select(x => v.DateSince.AddDays(x)))
+                    .Where(date => date.Year == DateTime.Today.Year)
+                    .Count());
+        }
+
+        public async Task<List<Employee>> GetDotNetTeamEmployeesThatTakenVacationIn2019()
         {
             int year = 2019;
 
@@ -25,6 +39,12 @@ namespace Emplo_Task_Database
                     && v.DateUntil.Year >= year))
                 .ToListAsync();
         }
+
+        public async Task<List<Employee>> GetEmployees() => 
+            await context.Set<Employee>()
+                .Include(x => x.Vacations)
+                .Include(x => x.VacationPackage)
+                .ToListAsync();
 
         public async Task<Dictionary<Employee, int>> GetEmployeesAndQuanityOfUsedVacationThisYear()
         {
@@ -39,7 +59,7 @@ namespace Emplo_Task_Database
                     .Count());
         }
 
-        public async Task<List<Team>> GetTeamsWithoutVacantionsIn2019()
+        public async Task<List<Team>> GetTeamsWithoutTakenVacantionsIn2019()
         {
             int year = 2019;
 
@@ -50,6 +70,5 @@ namespace Emplo_Task_Database
                         .All(v => v.DateSince.Year > year || v.DateUntil.Year < year)))
                 .ToListAsync();
         }
-
     }
 }

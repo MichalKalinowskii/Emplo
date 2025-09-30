@@ -29,7 +29,7 @@ namespace EmploDomain
                 return Result<int?>.Failure(employeeStructureResult.Error);
             }
 
-            var row = employeeStructureResult.Value.GetSupieriorRowOfEmployee(3, 1);
+            var row = employeeStructureResult.Value.GetSuperiorRowOfEmployee(3, 1);
 
             return Result<int?>.Success(row);
         } 

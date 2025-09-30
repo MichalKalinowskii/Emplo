@@ -9,9 +9,9 @@ namespace Emplo_Task_1
         private Employee EmployeeInfo;
         private int Row = default;
         private List<EmployeesStructure> Subordinates;
-        private List<EmployeesStructure> Superioros;
+        private List<EmployeesStructure> Superiors;
 
-        public int? GetSupieriorRowOfEmployee(int employeeId, int superiorId)
+        public int? GetSuperiorRowOfEmployee(int employeeId, int superiorId)
         {
             var employeeStructure = GetEmployeeById(employeeId);
             if (employeeStructure is null)
@@ -19,7 +19,7 @@ namespace Emplo_Task_1
                 return null;
             }
 
-            var superiorStructure = employeeStructure.Superioros?.FirstOrDefault(x => x.EmployeeInfo.Id == superiorId);
+            var superiorStructure = employeeStructure.Superiors?.FirstOrDefault(x => x.EmployeeInfo.Id == superiorId);
 
             if (superiorStructure is null)
             {
@@ -40,7 +40,7 @@ namespace Emplo_Task_1
             }
             catch (Exception ex)
             {
-                return Result<IStructureOperations>.Failure(new Error("EmployeesStructure.ToMuchCEOs", "There should be exactly one employee without a SuperiorId."));
+                return Result<IStructureOperations>.Failure(new Error("EmployeesStructure.TooMuchCEOs", "There should be exactly one employee without a SuperiorId."));
             }
 
             var copyEmployees = employees.Where(x => x.SuperiorId.HasValue).ToList();
@@ -89,9 +89,9 @@ namespace Emplo_Task_1
             {
                 EmployeeInfo = employee,
                 Row = superiorStructure.Row + 1,
-                Superioros = superiorStructure.Superioros is null
+                Superiors = superiorStructure.Superiors is null
                     ? new List<EmployeesStructure>() { superiorStructure! }
-                    : new List<EmployeesStructure>(superiorStructure!.Superioros) { superiorStructure }
+                    : new List<EmployeesStructure>(superiorStructure!.Superiors) { superiorStructure }
             });
         }
 
