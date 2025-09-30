@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Emplo.Database.Entites
+namespace Emplo_Task_Database.Entites
 {
     public class Vacation
     {

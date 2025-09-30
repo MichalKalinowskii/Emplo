@@ -1,6 +1,6 @@
-﻿using Emplo.Database.Entites;
+﻿using Emplo_Task_Database.Entites;
 
-namespace Emplo.Emplo_Task_2
+namespace Emplo_Task_Database
 {
     public interface IQueryDataHandler
     {

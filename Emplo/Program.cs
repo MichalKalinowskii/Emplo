@@ -1,6 +1,6 @@
-﻿using Emplo.Database;
-using Emplo.Emplo_Task_2;
-using Emplo_Task_1;
+﻿using Emplo_Task_1;
+using Emplo_Task_Database;
+using Emplo_Task_Database.Database;
 using EmploDomain;
 using EmploDomain.Interfaces;
 using Microsoft.EntityFrameworkCore;

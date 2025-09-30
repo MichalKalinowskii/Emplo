@@ -1,12 +1,8 @@
-﻿using Emplo.Database.Entites;
+﻿using Emplo_Task_Database.Entites;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Emplo.Database
+
+namespace Emplo_Task_Database.Database
 {
     public class EmployeeDbContext : DbContext 
     {

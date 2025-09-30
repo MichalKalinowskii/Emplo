@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 
-namespace Emplo.Database
+namespace Emplo_Task_Database.Database
 {
-    internal class DataSeeder
+    public class DataSeeder
     {
         private const string inserts = @$"
             INSERT INTO Team (id, name) VALUES
@@ -44,7 +44,7 @@ namespace Emplo.Database
             (9, '2023-04-15 09:00:00', '2023-04-20 18:00:00', 8, 0, 10); 
         ";
 
-        internal static async Task SeedData(EmployeeDbContext context)
+        public static async Task SeedData(EmployeeDbContext context)
         {
             await context.Database.EnsureDeletedAsync();
 

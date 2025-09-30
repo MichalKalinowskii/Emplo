@@ -1,11 +1,9 @@
-﻿namespace Emplo.Database.Entites
+﻿namespace Emplo_Task_Database.Entites
 {
-    public class VacationPackage
+    public class Team
     {
         public int Id { get; set; }
         public string Name { get; set; }
-        public int GrantedDays { get; set; }
-        public int Year { get; set; }
         public virtual ICollection<Employee> Employees { get; set; }
     }
 }

@@ -1,8 +1,8 @@
-﻿using Emplo.Database;
-using Emplo.Database.Entites;
+﻿using Emplo_Task_Database.Database;
+using Emplo_Task_Database.Entites;
 using Microsoft.EntityFrameworkCore;
 
-namespace Emplo.Emplo_Task_2
+namespace Emplo_Task_Database
 {
     public class QueryDataHandler : IQueryDataHandler
     {

@@ -21,7 +21,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Emplo.Database\Emplo.Database.csproj" />
     <ProjectReference Include="..\Emplo_Task_1\Emplo_Task_Structure.csproj" />
+    <ProjectReference Include="..\Emplo_Task_Database\Emplo_Task_Database.csproj" />
   </ItemGroup>
 
 </Project>
